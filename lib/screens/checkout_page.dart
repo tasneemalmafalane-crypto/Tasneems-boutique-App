@@ -36,7 +36,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Future<void> _placeOrder() async {
-    // Validation - Delivery Info
+    // make sure delivery info is filled
     if (nameController.text.isEmpty ||
         addressController.text.isEmpty ||
         phoneController.text.isEmpty) {
@@ -49,7 +49,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       return;
     }
 
-    // Validation - Credit Card
+    // make sure card details are filled if paying by card
     if (_selectedPayment == 'Credit Card') {
       if (cardNumberController.text.isEmpty ||
           cardHolderController.text.isEmpty ||
@@ -68,7 +68,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     final orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
-    // Save order to SQLite
+    // save the order to the database
     await orderProvider.addOrder(
       total: cartProvider.total,
       items: "${cartProvider.itemCount} items",
@@ -76,7 +76,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       paymentMethod: _selectedPayment,
     );
 
-    // Clear cart
+    // empty the cart after a successful order
     await cartProvider.clearCart();
 
     if (mounted) {
@@ -98,7 +98,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // Delivery Info
+            // delivery info section
             Text("Delivery Information", style: AppTheme.titleMedium),
             const SizedBox(height: AppTheme.space12),
 
@@ -137,7 +137,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
             const SizedBox(height: AppTheme.space24),
 
-            // Payment Method
+            // payment method section
             Text("Payment Method", style: AppTheme.titleMedium),
             const SizedBox(height: AppTheme.space12),
 
@@ -146,6 +146,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               decoration: AppTheme.cardDecoration(context),
               child: Column(
                 children: [
+                  // radio buttons for choosing payment method
                   ...['Credit Card', 'Cash on Delivery'].map((method) {
                     return RadioListTile(
                       title: Text(method),
@@ -158,7 +159,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     );
                   }),
 
-                  // Credit Card Fields
+                  // show card fields only if credit card is selected
                   if (_selectedPayment == 'Credit Card') ...[
                     const Divider(),
                     const SizedBox(height: AppTheme.space8),
@@ -218,7 +219,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
             const SizedBox(height: AppTheme.space24),
 
-            // Order Summary
+            // order summary section
             Text("Order Summary", style: AppTheme.titleMedium),
             const SizedBox(height: AppTheme.space12),
 
@@ -257,7 +258,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
             const SizedBox(height: AppTheme.space32),
 
-            // Place Order Button
+            // place order button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

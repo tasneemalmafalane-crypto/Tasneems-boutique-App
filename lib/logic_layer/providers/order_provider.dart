@@ -14,13 +14,13 @@ class OrderProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   int get orderCount => _orderCount;
 
-  // Kullanıcıyı ayarla
+  // called after login to load this user's orders
   void setUser(int userId) {
     _userId = userId;
     loadOrders();
   }
 
-  // Kullanıcıyı temizle (logout)
+  // reset on logout
   void clearUser() {
     _userId = 0;
     _orders = [];
@@ -28,7 +28,7 @@ class OrderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Siparişleri yükle
+  // fetch orders for current user from db
   Future<void> loadOrders() async {
     if (_userId == 0) return;
     _isLoading = true;
@@ -41,7 +41,7 @@ class OrderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Yeni sipariş ekle
+  // create a new order after checkout
   Future<void> addOrder({
     required double total,
     required String items,
@@ -66,7 +66,7 @@ class OrderProvider extends ChangeNotifier {
     await loadOrders();
   }
 
-  // Ay ismini getir
+  // helper to convert month number to short name for the date string
   String _getMonth(int month) {
     const months = [
       "Jan", "Feb", "Mar", "Apr", "May", "Jun",

@@ -20,13 +20,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
+      // all the providers used across the app
+    providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => CartProvider()),
         ChangeNotifierProvider(create: (_) => ProductProvider()),
         ChangeNotifierProvider(create: (_) => OrderProvider()),
       ],
 
+      // listen to theme changes so switching dark and light mode rebuilds the app
       child: ValueListenableBuilder(
         valueListenable: AppTheme.themeNotifier,
 
@@ -46,5 +48,7 @@ class MyApp extends StatelessWidget {
         },
       ),
     );
+    // end of MyApp build
+
   }
 }

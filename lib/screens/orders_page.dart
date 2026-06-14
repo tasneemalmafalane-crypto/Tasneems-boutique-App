@@ -14,11 +14,13 @@ class _OrdersPageState extends State<OrdersPage> {
   @override
   void initState() {
     super.initState();
+    // load the user is orders when the page opens
     Future.microtask(() {
       Provider.of<OrderProvider>(context, listen: false).loadOrders();
     });
   }
 
+  // returns a color based on order status
   Color _getStatusColor(String status) {
     switch (status) {
       case "Delivered":
@@ -68,6 +70,8 @@ class _OrdersPageState extends State<OrdersPage> {
           ],
         ),
       )
+
+      // list of orders
           : ListView.builder(
         padding: const EdgeInsets.all(AppTheme.space16),
         itemCount: orderProvider.orders.length,
@@ -81,7 +85,7 @@ class _OrdersPageState extends State<OrdersPage> {
             decoration: AppTheme.cardDecoration(context),
             child: Column(
               children: [
-                // Order ID and Date
+                // order id and date
                 Row(
                   mainAxisAlignment:
                   MainAxisAlignment.spaceBetween,
@@ -102,7 +106,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
                 const Divider(height: 20),
 
-                // Items and Total
+                // items count and total price
                 Row(
                   mainAxisAlignment:
                   MainAxisAlignment.spaceBetween,
@@ -134,7 +138,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
                 const SizedBox(height: AppTheme.space12),
 
-                // Address
+                // delivery address here
                 Row(
                   children: [
                     const Icon(
@@ -156,7 +160,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
                 const SizedBox(height: AppTheme.space8),
 
-                // Payment and Status
+                // payment method and status badge
                 Row(
                   mainAxisAlignment:
                   MainAxisAlignment.spaceBetween,

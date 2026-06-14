@@ -4,9 +4,9 @@ import '../models/user.dart';
 class UserRepository {
   final UserDao _userDao = UserDao();
 
-  // Register new user
+  // register a new user
   Future<String> register(String name, String email, String password) async {
-    // Check if email already exists
+    // make sure no one else is using this email
     final exists = await _userDao.emailExists(email);
     if (exists) {
       return "Email already exists";
@@ -22,9 +22,9 @@ class UserRepository {
     return "success";
   }
 
-  // Login user
+  // login user with email and password
   Future<User?> login(String email, String password) async {
-    // Basic validation
+    // basic validation before hitting the database
     if (email.isEmpty || password.isEmpty) {
       return null;
     }
@@ -32,12 +32,12 @@ class UserRepository {
     return await _userDao.getUser(email, password);
   }
 
-  // Update user info
+  // update user info name, email, etc
   Future<int> updateUser(User user) async {
     return await _userDao.updateUser(user);
   }
 
-  // Delete user
+  // delete user account
   Future<int> deleteUser(int id) async {
     return await _userDao.deleteUser(id);
   }

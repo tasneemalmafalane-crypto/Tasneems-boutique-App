@@ -19,6 +19,8 @@ class ProductDetailsPage extends StatefulWidget {
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   String? selectedSize;
 
+
+  // different size options depending on category shoes and clothes
   List<String> get sizes {
     if (widget.product.category == AppConstants.shoes) {
       return ["36", "37", "38", "39", "40", "41"];
@@ -27,6 +29,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     }
   }
 
+  // force user to pick a size for clothes and shoes before adding
   Future<void> _addToCart() async {
     if ((widget.product.category == AppConstants.clothes ||
         widget.product.category == AppConstants.shoes) &&
@@ -74,7 +77,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Product Image
+            // big product image at the top
             SizedBox(
               height: 600,
               width: double.infinity,
@@ -108,7 +111,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
                   const SizedBox(height: AppTheme.space16),
 
-                  // Size selector
+                  // show size options only for clothes and shoes
                   if (widget.product.category == AppConstants.clothes ||
                       widget.product.category == AppConstants.shoes) ...[
                     Text("Select Size", style: AppTheme.titleMedium),
@@ -154,7 +157,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
                   const SizedBox(height: AppTheme.space24),
 
-                  // Add to Cart Button
+                  // add to cart button
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(

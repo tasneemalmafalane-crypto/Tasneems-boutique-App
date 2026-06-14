@@ -9,6 +9,7 @@ class NotificationsPage extends StatefulWidget {
 }
 
 class _NotificationsPageState extends State<NotificationsPage> {
+  // hardcoded notifications for now no backend for this yet
   final List<Map<String, dynamic>> notifications = [
     {
       "title": "Order Delivered!",
@@ -53,6 +54,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
       appBar: AppBar(
         title: const Text("Notifications"),
         centerTitle: true,
+        // mark everything as read at once
         actions: [
           TextButton(
             onPressed: () {
@@ -97,7 +99,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
           final bool isRead = notification["isRead"];
 
           return GestureDetector(
-            onTap: () {
+            // tapping a notification marks it as read
+          onTap: () {
               setState(() {
                 notifications[index]["isRead"] = true;
               });
@@ -111,7 +114,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     : AppTheme.primary.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isRead
+                  // unread notifications get a highlighted background
+                color: isRead
                       ? Colors.transparent
                       : AppTheme.primary.withValues(alpha: 0.3),
                 ),
@@ -126,7 +130,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Icon
+                  // notification icon
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -142,7 +146,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
                   const SizedBox(width: 12),
 
-                  // Content
+                  // title  message and time
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,7 +164,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                 fontSize: 15,
                               ),
                             ),
-                            // Unread dot
+                            // small dot to show it is unread
                             if (!isRead)
                               Container(
                                 width: 8,

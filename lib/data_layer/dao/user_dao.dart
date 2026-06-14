@@ -4,13 +4,13 @@ import '../models/user.dart';
 class UserDao {
   final dbHelper = DbHelper.instance;
 
-  // INSERT - register new user
+  // create a new account here
   Future<int> insertUser(User user) async {
     final db = await dbHelper.database;
     return await db.insert('users', user.toMap());
   }
 
-  // SELECT - get user by email and password (login)
+  // check email and  password combo for login
   Future<User?> getUser(String email, String password) async {
     final db = await dbHelper.database;
     final result = await db.query(
@@ -25,7 +25,7 @@ class UserDao {
     return null;
   }
 
-  // SELECT - check if email already exists
+  // make sure email is not already used during registration
   Future<bool> emailExists(String email) async {
     final db = await dbHelper.database;
     final result = await db.query(
@@ -36,7 +36,7 @@ class UserDao {
     return result.isNotEmpty;
   }
 
-  // UPDATE - update user info
+  // update user profile info
   Future<int> updateUser(User user) async {
     final db = await dbHelper.database;
     return await db.update(
@@ -47,7 +47,7 @@ class UserDao {
     );
   }
 
-  // DELETE - delete user
+  // delete account here
   Future<int> deleteUser(int id) async {
     final db = await dbHelper.database;
     return await db.delete(

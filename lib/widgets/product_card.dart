@@ -21,7 +21,8 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Product Image
+            // product image here
+
             Expanded(
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(
@@ -35,7 +36,7 @@ class ProductCard extends StatelessWidget {
               ),
             ),
 
-            // Product Info
+            // name and price below the image
             Padding(
               padding: const EdgeInsets.all(AppTheme.space8),
               child: Column(

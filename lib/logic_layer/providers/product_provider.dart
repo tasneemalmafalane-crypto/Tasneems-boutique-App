@@ -13,12 +13,12 @@ class ProductProvider extends ChangeNotifier {
   List<Product> get filteredProducts => _filteredProducts;
   bool get isLoading => _isLoading;
 
-  // Load all products from database
+  // load all products seeding default ones first if db is empty
   Future<void> loadProducts() async {
     _isLoading = true;
     notifyListeners();
 
-    // Insert default products if database is empty
+    // make sure we have some products on first launch
     await _repository.insertDefaultProducts();
 
     _allProducts = await _repository.getAllProducts();
@@ -28,7 +28,7 @@ class ProductProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Load products by category
+  // load products for a specific category used on category page
   Future<void> loadByCategory(String category) async {
     _isLoading = true;
     notifyListeners();
@@ -39,7 +39,7 @@ class ProductProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Search products by name
+  // filter products by search query case insensitive
   void searchProducts(String query) {
     if (query.isEmpty) {
       _filteredProducts = _allProducts;

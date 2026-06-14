@@ -25,13 +25,14 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    // load products and cart once the page is built
     Future.microtask(() {
       Provider.of<ProductProvider>(context, listen: false).loadProducts();
       Provider.of<CartProvider>(context, listen: false).loadCart();
     });
   }
 
-  // ─── PRODUCT CARD ─────────────────────────────
+  // builds a single product card for the grid
   Widget _buildProductCard(Product product) {
     return GestureDetector(
       onTap: () {
@@ -62,7 +63,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
 
-                  // Add to Cart Button
+                  // floating add to cart button on the image
                   Positioned(
                     bottom: 8,
                     right: 8,
@@ -85,6 +86,7 @@ class _HomePageState extends State<HomePage> {
                           ),
                         );
                         if (mounted) {
+                          // confirm to the user that it was added
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text("${product.name} added to cart!"),
@@ -112,6 +114,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
+            // product name and price
             Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
@@ -137,7 +140,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // ─── HERO ─────────────────────────────
+  // top banner with the boutique name/logo
   Widget _buildHero() {
     return Container(
       height: 400,
@@ -183,7 +186,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // ─── CATEGORIES ─────────────────────────────
+  // row of category cards clothes and  bags, shoes
   Widget _buildCategories() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppTheme.space16),
@@ -228,7 +231,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // ─── HOME CONTENT ─────────────────────────────
+  // main scrollable content of the home tab
   Widget _buildHome() {
     final productProvider = Provider.of<ProductProvider>(context);
     final displayProducts = productProvider.filteredProducts.take(8).toList();
@@ -285,11 +288,12 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // ─── BUILD ─────────────────────────────
+
   @override
   Widget build(BuildContext context) {
     final cartProvider = Provider.of<CartProvider>(context);
 
+    // pages for the bottom navigation bar
     final pages = [
       _buildHome(),
       const CartPage(),
@@ -304,6 +308,8 @@ class _HomePageState extends State<HomePage> {
           height: 40,
           fit: BoxFit.contain,
         ),
+
+        // cart icon with item count badge
         actions: [
           Stack(
             children: [

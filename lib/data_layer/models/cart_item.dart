@@ -19,7 +19,7 @@ class CartItem {
     this.quantity = 1,
   });
 
-  // Convert CartItem to Map (to save in SQLite)
+  // convert to map so we can save it in sqlite
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -33,7 +33,7 @@ class CartItem {
     };
   }
 
-  // Convert Map to CartItem (to read from SQLite)
+  // build a CartItem back from the data we read from sqlite
   factory CartItem.fromMap(Map<String, dynamic> map) {
     return CartItem(
       id: map['id'],

@@ -12,6 +12,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   bool _notifications = true;
 
+  // start with the current theme so the switch matches reality
   bool _darkMode =
       AppTheme.themeNotifier.value == ThemeMode.dark;
 
@@ -42,7 +43,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
           children: [
 
-            // ───────────── PREFERENCES ─────────────
+            // preferences section notifications and  theme, email
 
             Text(
               "Preferences",
@@ -77,6 +78,8 @@ class _SettingsPageState extends State<SettingsPage> {
 
                   _buildDivider(),
 
+
+                  // toggling this switches the whole app theme via the notifier
                   _buildSwitchOption(
                     icon: Icons.dark_mode_outlined,
                     title: _darkMode
@@ -120,11 +123,13 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
 
+
+            // about section app version and  privacy policy, terms
             const SizedBox(
               height: AppTheme.space24,
             ),
 
-            // ───────────── ABOUT ─────────────
+
 
             Text(
               "About",
@@ -191,8 +196,7 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ───────────── SWITCH OPTION ─────────────
-
+  // reusable row with icon and title/subtitle and switch
   Widget _buildSwitchOption({
     required IconData icon,
     required String title,
@@ -273,8 +277,7 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ───────────── INFO OPTION ─────────────
-
+  // reusable row with icon and  title and  arrow for privacy policy, terms etc
   Widget _buildInfoOption({
     required IconData icon,
     required String title,
@@ -328,7 +331,7 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ───────────── VERSION TILE ─────────────
+  // shows the app version just hardcoded for now
 
   Widget _buildVersionTile() {
 
@@ -373,7 +376,8 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ───────────── ICON ─────────────
+  // small rounded container used for the leading icon in each row
+
 
   Widget _buildIconContainer(
       IconData icon,
@@ -398,7 +402,8 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ───────────── DIVIDER ─────────────
+  // generic popup for privacy policy and  terms of service
+
 
   Widget _buildDivider() {
     return Divider(

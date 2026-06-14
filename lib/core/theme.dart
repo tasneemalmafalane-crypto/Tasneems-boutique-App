@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-
-  // ─── THEME NOTIFIER ───────────────────────────────
-
+  // global notifier so any widget can listen and switch light/dark mode
   static final ValueNotifier<ThemeMode> themeNotifier =
   ValueNotifier(ThemeMode.light);
 
-  // ─── COLORS ───────────────────────────────
-
+  // COLORS
+  // main brand color used for buttons highlights etc.
   static const Color primary = Color(0xFFC8A97E);
   static const Color primaryLight = Color(0xFFE6D2BE);
   static const Color primaryDark = Color(0xFF8B6F4E);
 
+  // app background color
   static const Color background = Color(0xFFF5E9DD);
 
   static const Color softWhite = Color(0xFFEEEAE4);
@@ -28,11 +27,12 @@ class AppTheme {
 
   static const Color lightGrey = Color(0xFF9E9E9E);
 
+  // for errors / warnings
   static const Color danger = Color(0xFFE53935);
   static const Color success = Color(0xFF4CAF50);
 
-  // ─── SPACING ───────────────────────────────
-
+  // SPACING
+  // keeping spacing values consistent everywhere instead of random numbers
   static const double space8 = 8;
   static const double space12 = 12;
   static const double space14 = 14;
@@ -40,13 +40,13 @@ class AppTheme {
   static const double space24 = 24;
   static const double space32 = 32;
 
-  // ─── TEXT STYLES ───────────────────────────────
-
+  //  TEXT STYLES
+  // big bold title used for main page headers
   static const TextStyle headlineLarge = TextStyle(
     fontSize: 28,
     fontWeight: FontWeight.bold,
   );
-
+  // medium title used for section headers
   static const TextStyle headlineMedium = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.bold,
@@ -57,14 +57,14 @@ class AppTheme {
     fontWeight: FontWeight.w600,
     color: primary,
   );
-
+  // normal text grey color for less important info
   static const TextStyle bodyLarge = TextStyle(
     fontSize: 14,
     color: lightGrey,
   );
 
-  // ─── CARD DECORATION ───────────────────────────────
-
+  // CARD DECORATION
+  // reusable decoration for cards (rounded corners + light shadow)
   static BoxDecoration cardDecoration(BuildContext context) {
     return BoxDecoration(
       color: Theme.of(context).cardColor,
@@ -79,8 +79,8 @@ class AppTheme {
     );
   }
 
-  // ─── BUTTON STYLE ───────────────────────────────
-
+  // BUTTON STYLE
+  // default style for all elevated buttons in the app
   static final ButtonStyle primaryButton = ElevatedButton.styleFrom(
     backgroundColor: primary,
     foregroundColor: white,
@@ -90,8 +90,8 @@ class AppTheme {
     ),
   );
 
-  // ─── INPUT DECORATION ───────────────────────────────
-
+  // INPUT DECORATION
+  // standard look for text fields with optional leading icon
   static InputDecoration inputDecoration(
       String label, {
         IconData? icon,
@@ -112,13 +112,13 @@ class AppTheme {
     );
   }
 
-  // ─── HORIZONTAL PADDING ───────────────────────────────
-
+  //  HORIZONTAL PADDING
+  // responsive padding based on screen width
   static double horizontalPadding(BuildContext context) {
     return MediaQuery.of(context).size.width * 0.06;
   }
 
-  // ─── LIGHT THEME ───────────────────────────────
+  //  LIGHT THEME
 
   static ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
@@ -150,7 +150,7 @@ class AppTheme {
     ),
   );
 
-  // ─── DARK THEME ───────────────────────────────
+  //  DARK THEME
 
   static ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,

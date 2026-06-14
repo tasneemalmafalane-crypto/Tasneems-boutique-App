@@ -1,13 +1,13 @@
 class AppConstants {
-  // App Info
+  // app info here
   static const String appName = 'Boutique';
 
-  // Categories
+  // categories part here
   static const String clothes = 'clothes';
   static const String bags = 'bags';
   static const String shoes = 'shoes';
 
-  // Routes
+  // routes part here dont forget
   static const String splash = '/';
   static const String welcome = '/welcome';
   static const String login = '/login';

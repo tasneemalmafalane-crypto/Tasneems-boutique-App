@@ -10,7 +10,8 @@ class WelcomePage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Background Image
+
+          // background image here  do not forget
           SizedBox(
             height: double.infinity,
             width: double.infinity,
@@ -20,7 +21,7 @@ class WelcomePage extends StatelessWidget {
             ),
           ),
 
-          // Dark overlay
+          // dark gradient overlay so text and buttons stay readable
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -34,7 +35,7 @@ class WelcomePage extends StatelessWidget {
             ),
           ),
 
-          // Content
+          // shop now button at the bottom
           Padding(
             padding: const EdgeInsets.all(AppTheme.space32),
             child: Column(
@@ -43,12 +44,13 @@ class WelcomePage extends StatelessWidget {
               children: [
                 const SizedBox(height: AppTheme.space32),
 
-                // Shop Now Button
+                // shop now button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     style: AppTheme.primaryButton,
                     onPressed: () {
+                      // bottom sheet with login and register options
                       showModalBottomSheet(
                         context: context,
                         backgroundColor: AppTheme.white,
@@ -73,7 +75,7 @@ class WelcomePage extends StatelessWidget {
                               ),
                               const SizedBox(height: AppTheme.space24),
 
-                              // Login Button
+                              // login button
                               SizedBox(
                                 width: double.infinity,
                                 child: ElevatedButton(
@@ -89,7 +91,7 @@ class WelcomePage extends StatelessWidget {
 
                               const SizedBox(height: AppTheme.space16),
 
-                              // Register Button
+                              // register button
                               SizedBox(
                                 width: double.infinity,
                                 child: OutlinedButton(

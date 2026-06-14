@@ -14,9 +14,11 @@ import '../screens/notifications_page.dart';
 import '../screens/category_page.dart';
 import 'constants.dart';
 
+// centralized router so I don't have to write navigator push everywhere
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+    // splash screen on app launch
       case AppConstants.splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
 
@@ -29,6 +31,7 @@ class AppRouter {
       case AppConstants.register:
         return MaterialPageRoute(builder: (_) => const RegisterPage());
 
+    // home page goes here after login
       case AppConstants.home:
         return MaterialPageRoute(builder: (_) => const HomePage());
 
@@ -37,7 +40,7 @@ class AppRouter {
 
       case AppConstants.checkout:
         return MaterialPageRoute(builder: (_) => const CheckoutPage());
-
+    // shown after order is placed successfully
       case AppConstants.orderSuccess:
         return MaterialPageRoute(builder: (_) => const OrderSuccessPage());
 
@@ -52,13 +55,13 @@ class AppRouter {
 
       case AppConstants.notifications:
         return MaterialPageRoute(builder: (_) => const NotificationsPage());
-
+    // need to pass category name when navigating here
       case AppConstants.category:
         final categoryName = settings.arguments as String;
         return MaterialPageRoute(
           builder: (_) => CategoryPage(category: categoryName),
         );
-
+    // fallback just send back to splash if route not found
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
     }

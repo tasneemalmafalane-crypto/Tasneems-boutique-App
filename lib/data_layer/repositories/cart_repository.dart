@@ -4,22 +4,22 @@ import '../models/cart_item.dart';
 class CartRepository {
   final CartDao _cartDao = CartDao();
 
-  // Add item to cart
+  // add item to cart
   Future<int> addCartItem(CartItem item) async {
     return await _cartDao.insertCartItem(item);
   }
 
-  // Get cart items by userId
+  // get all cart items for this user
   Future<List<CartItem>> getCartItems(int userId) async {
     return await _cartDao.getCartItemsByUser(userId);
   }
 
-  // Increase quantity
+  // increase quantity by 1 when user taps
   Future<int> increaseQuantity(int id, int currentQuantity) async {
     return await _cartDao.updateQuantity(id, currentQuantity + 1);
   }
 
-  // Decrease quantity
+  // decrease quantity by 1 but don't go below 1
   Future<int> decreaseQuantity(int id, int currentQuantity) async {
     if (currentQuantity > 1) {
       return await _cartDao.updateQuantity(id, currentQuantity - 1);
@@ -27,17 +27,17 @@ class CartRepository {
     return 0;
   }
 
-  // Remove item
+  // remove item from cart completely
   Future<int> removeCartItem(int id) async {
     return await _cartDao.deleteCartItem(id);
   }
 
-  // Clear cart by userId
+  // empty the cart after checkout
   Future<int> clearCart(int userId) async {
     return await _cartDao.clearCartByUser(userId);
   }
 
-  // Calculate total
+  // calculate total price of everything in the cart
   double calculateTotal(List<CartItem> items) {
     double total = 0;
     for (var item in items) {

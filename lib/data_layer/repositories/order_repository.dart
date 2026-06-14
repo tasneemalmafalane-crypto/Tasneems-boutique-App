@@ -4,27 +4,27 @@ import '../models/order.dart';
 class OrderRepository {
   final OrderDao _orderDao = OrderDao();
 
-  // Sipariş ekle
+  // place a new order
   Future<int> addOrder(Order order) async {
     return await _orderDao.insertOrder(order);
   }
 
-  // Kullanıcının siparişlerini getir
+  // get all orders for this user
   Future<List<Order>> getOrders(int userId) async {
     return await _orderDao.getOrdersByUser(userId);
   }
 
-  // Sipariş durumunu güncelle
+  // update order status like  pending  completed
   Future<int> updateStatus(int id, String status) async {
     return await _orderDao.updateOrderStatus(id, status);
   }
 
-  // Siparişi sil
+  // delete an order
   Future<int> deleteOrder(int id) async {
     return await _orderDao.deleteOrder(id);
   }
 
-  // Sipariş sayısını getir
+  // get total number of orders for this user
   Future<int> getOrderCount(int userId) async {
     return await _orderDao.getOrderCount(userId);
   }

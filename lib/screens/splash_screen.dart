@@ -16,6 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _navigate();
   }
 
+  // wait a bit then go to the welcome page
   Future<void> _navigate() async {
     await Future.delayed(const Duration(seconds: 5));
     if (mounted) {
@@ -31,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo Image
+            // logo image
             Container(
               width: 220,
               height: 220,
@@ -47,7 +48,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
             const SizedBox(height: 60),
 
-            // Loading bar
+            // simple loading bar while the app starts up
+
             SizedBox(
               width: 80,
               child: LinearProgressIndicator(

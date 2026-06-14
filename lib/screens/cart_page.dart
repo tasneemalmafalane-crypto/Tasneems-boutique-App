@@ -24,6 +24,7 @@ class CartPage extends StatelessWidget {
       body: cartProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : cartProvider.items.isEmpty
+      // empty cart view
           ? Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -56,9 +57,10 @@ class CartPage extends StatelessWidget {
           ],
         ),
       )
+      // cart with items
           : Column(
         children: [
-          // Cart Items
+          // list of cart items
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(AppTheme.space16),
@@ -114,7 +116,7 @@ class CartPage extends StatelessWidget {
                         ),
                       ),
 
-                      // Quantity Controls
+                      // + / - buttons to change quantity
                       Row(
                         children: [
                           IconButton(
@@ -131,6 +133,7 @@ class CartPage extends StatelessWidget {
                               fontSize: 16,
                             ),
                           ),
+                          // delete item button
                           IconButton(
                             onPressed: () =>
                                 cartProvider.increaseQty(index),
@@ -141,7 +144,7 @@ class CartPage extends StatelessWidget {
                         ],
                       ),
 
-                      // Delete
+                      // delete item button
                       IconButton(
                         onPressed: () =>
                             cartProvider.removeItem(index),
@@ -155,7 +158,7 @@ class CartPage extends StatelessWidget {
             ),
           ),
 
-          // Total and Checkout
+          // bottom section with total and  checkout button
           Container(
             padding: const EdgeInsets.all(AppTheme.space16),
             decoration: const BoxDecoration(

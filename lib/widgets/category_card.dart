@@ -37,6 +37,8 @@ class CategoryCard extends StatelessWidget {
         ),
         child: Column(
           children: [
+            // icon and image for the category
+
             Container(
               width: 70,
               height: 70,
@@ -55,6 +57,7 @@ class CategoryCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppTheme.space8),
+            // category name clothes and  bags, shoes
             Text(
               label,
               style: const TextStyle(

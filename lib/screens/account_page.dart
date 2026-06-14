@@ -24,7 +24,7 @@ class AccountPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // ─── PROFILE HEADER ───────────────────────────────
+            // profile header with avatar and name, email and stats
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(AppTheme.space32),
@@ -58,7 +58,7 @@ class AccountPage extends StatelessWidget {
                   ),
                   const SizedBox(height: AppTheme.space24),
 
-                  // Stats — gerçek veriler
+                  // live stats pulled from the providers
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -83,7 +83,7 @@ class AccountPage extends StatelessWidget {
                 children: [
                   Text("Account", style: AppTheme.titleMedium),
                   const SizedBox(height: AppTheme.space12),
-
+                  // account options card orders and  notifications, settings here
                   Container(
                     decoration: AppTheme.cardDecoration(context),
                     child: Column(
@@ -120,7 +120,7 @@ class AccountPage extends StatelessWidget {
 
                   const SizedBox(height: AppTheme.space24),
 
-                  // Logout
+                  // logout button with confirmation dialog
                   Container(
                     decoration: AppTheme.cardDecoration(context),
                     child: _buildOption(
@@ -184,6 +184,7 @@ class AccountPage extends StatelessWidget {
     );
   }
 
+  // small widget for showing a stat number and  label orders and  cart items, etc
   Widget _buildStat(String label, String value) {
     return Column(
       children: [
@@ -201,6 +202,7 @@ class AccountPage extends StatelessWidget {
     );
   }
 
+  // vertical divider between stats
   Widget _buildStatDivider() {
     return Container(
       height: 40,
@@ -209,10 +211,12 @@ class AccountPage extends StatelessWidget {
     );
   }
 
+  // horizontal divider between options
   Widget _buildDivider() {
     return const Divider(height: 1, indent: 16, endIndent: 16);
   }
 
+  // reusable row for each account option (icon + title + subtitle + arrow)
   Widget _buildOption(
       BuildContext context,
       IconData icon,

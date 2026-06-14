@@ -14,7 +14,7 @@ class OrderSuccessPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Success Icon
+              // success icon here
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
@@ -45,7 +45,7 @@ class OrderSuccessPage extends StatelessWidget {
 
               const SizedBox(height: AppTheme.space32),
 
-              // Back to Home Button
+              // takes user back to home and clears the navigation stack
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

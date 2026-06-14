@@ -19,7 +19,7 @@ class Order {
     required this.date,
   });
 
-  // Convert Order to Map (SQLite'a kaydetmek için)
+  // convert to map to save in sqlite
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -33,7 +33,7 @@ class Order {
     };
   }
 
-  // Convert Map to Order (SQLite'dan okumak için)
+  // build an Order object from the data read from sqlite
   factory Order.fromMap(Map<String, dynamic> map) {
     return Order(
       id: map['id'],

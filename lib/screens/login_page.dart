@@ -35,7 +35,7 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     if (success && mounted) {
-      // Set user for cart and orders
+      // load this user's cart and orders after login
       cartProvider.setUser(auth.currentUser!.id!);
       orderProvider.setUser(auth.currentUser!.id!);
       Navigator.pushReplacementNamed(context, AppConstants.home);
@@ -67,7 +67,7 @@ class _LoginPageState extends State<LoginPage> {
               Text("Login to continue shopping", style: AppTheme.bodyLarge),
               const SizedBox(height: AppTheme.space32),
 
-              // Email
+              // email field
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -78,7 +78,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: AppTheme.space16),
 
-              // Password
+              // password field
               TextField(
                 controller: passwordController,
                 obscureText: true,
@@ -89,7 +89,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: AppTheme.space8),
 
-              // Error message
+              // show login error if there is one
               if (auth.errorMessage.isNotEmpty)
                 Text(
                   auth.errorMessage,
@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: AppTheme.space12),
 
-              // Login Button
+              // login button shows loading spinner while logging in
               auth.isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : SizedBox(
@@ -121,6 +121,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: AppTheme.space24),
 
+              // link to register page
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

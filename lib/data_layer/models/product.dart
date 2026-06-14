@@ -3,7 +3,7 @@ class Product {
   final String name;
   final double price;
   final String image;
-  final String category; // "clothes", "bags", "shoes"
+  final String category; // clothes, bags and shoes
 
   Product({
     this.id,
@@ -13,7 +13,7 @@ class Product {
     required this.category,
   });
 
-  // Convert Product to Map (to save in SQLite)
+  // convert to map so we can save it in sqlite
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -24,7 +24,7 @@ class Product {
     };
   }
 
-  // Convert Map to Product (to read from SQLite)
+  // build a Product object from the data read from sqlite
   factory Product.fromMap(Map<String, dynamic> map) {
     return Product(
       id: map['id'],

@@ -4,38 +4,38 @@ import '../models/product.dart';
 class ProductRepository {
   final ProductDao _productDao = ProductDao();
 
-  // Add product
+  // here add a new product
   Future<int> addProduct(Product product) async {
     return await _productDao.insertProduct(product);
   }
 
-  // Get all products
+  // get all products
   Future<List<Product>> getAllProducts() async {
     return await _productDao.getAllProducts();
   }
 
-  // Get products by category
+  // get products filtered by category
   Future<List<Product>> getProductsByCategory(String category) async {
     return await _productDao.getProductsByCategory(category);
   }
 
-  // Update product
+  // update product details
   Future<int> updateProduct(Product product) async {
     return await _productDao.updateProduct(product);
   }
 
-  // Delete product
+  // delete a product
   Future<int> deleteProduct(int id) async {
     return await _productDao.deleteProduct(id);
   }
 
-  // Insert default products if database is empty
+  // seed the database with default products on first run
   Future<void> insertDefaultProducts() async {
     final existing = await _productDao.getAllProducts();
     if (existing.isNotEmpty) return;
 
     final defaultProducts = [
-      // Clothes
+      // clothes
       Product(name: "Summer Blouse", price: 2200, image: "assets/images/blouse.png.webp", category: "clothes"),
       Product(name: "Elegant Outfit", price: 3200, image: "assets/images/Elegant Outfit.png.webp", category: "clothes"),
       Product(name: "Shirt", price: 1900, image: "assets/images/shirt.png.webp", category: "clothes"),
@@ -45,7 +45,7 @@ class ProductRepository {
       Product(name: "Modern Style", price: 5100, image: "assets/images/dress1.png.webp", category: "clothes"),
       Product(name: "New Set", price: 3300, image: "assets/images/set.png.webp", category: "clothes"),
 
-      // Bags
+      // bags
       Product(name: "Luxury Bag", price: 1500, image: "assets/images/Luxury Designer Bag.png", category: "bags"),
       Product(name: "Classic Handbag", price: 1800, image: "assets/images/Classic Handbag.png", category: "bags"),
       Product(name: "Evening Bag", price: 1200, image: "assets/images/Evening Bag.png", category: "bags"),
@@ -57,7 +57,7 @@ class ProductRepository {
 
 
 
-      // Shoes
+      // shoes
       Product(name: "Elegant Sandals", price: 1100, image: "assets/images/Elegant Closed Toe Sandals.png", category: "shoes"),
       Product(name: "Beach Sandals", price: 1800, image: "assets/images/BeachSandals.png", category: "shoes"),
       Product(name: "Crystal Party Heels", price: 1800, image: "assets/images/CrystalPartyHeels.png", category: "shoes"),

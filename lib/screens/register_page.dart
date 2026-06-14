@@ -29,7 +29,7 @@ class _RegisterPageState extends State<RegisterPage> {
   Future<void> _register() async {
     final auth = Provider.of<AuthProvider>(context, listen: false);
 
-    // Check passwords match
+    // make sure both password fields match
     if (passwordController.text != confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Passwords do not match")),
@@ -77,7 +77,7 @@ class _RegisterPageState extends State<RegisterPage> {
               Text("Register to start shopping", style: AppTheme.bodyLarge),
               const SizedBox(height: AppTheme.space32),
 
-              // Name field
+              // name field here
               TextField(
                 controller: nameController,
                 decoration: AppTheme.inputDecoration(
@@ -87,7 +87,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: AppTheme.space16),
 
-              // Email field
+              // email field here
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -98,7 +98,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: AppTheme.space16),
 
-              // Password field
+              // Password field here
               TextField(
                 controller: passwordController,
                 obscureText: true,
@@ -109,7 +109,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: AppTheme.space16),
 
-              // Confirm Password field
+              // confirm password field
               TextField(
                 controller: confirmPasswordController,
                 obscureText: true,
@@ -121,7 +121,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
               const SizedBox(height: AppTheme.space8),
 
-              // Error message
+              // show error message if registration fails
               if (auth.errorMessage.isNotEmpty)
                 Text(
                   auth.errorMessage,
@@ -130,7 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
               const SizedBox(height: AppTheme.space24),
 
-              // Register Button
+              // register button shows loading spinner while submitting
               auth.isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : SizedBox(
@@ -144,6 +144,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
               const SizedBox(height: AppTheme.space24),
 
+              // link to login page
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

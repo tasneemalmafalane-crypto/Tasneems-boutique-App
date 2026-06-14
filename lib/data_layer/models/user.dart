@@ -11,7 +11,7 @@ class User {
     required this.password,
   });
 
-  // Convert User to Map (to save in SQLite)
+  // Convert User to Map to save in SQLite
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -21,7 +21,7 @@ class User {
     };
   }
 
-  // Convert Map to User (to read from SQLite)
+  // Convert Map to User to read from SQLite here
   factory User.fromMap(Map<String, dynamic> map) {
     return User(
       id: map['id'],

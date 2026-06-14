@@ -4,20 +4,20 @@ import '../models/product.dart';
 class ProductDao {
   final dbHelper = DbHelper.instance;
 
-  // INSERT - add new product
+  // add a new product to the database
   Future<int> insertProduct(Product product) async {
     final db = await dbHelper.database;
     return await db.insert('products', product.toMap());
   }
 
-  // SELECT ALL - get all products
+  // get all products used for home page / browsing
   Future<List<Product>> getAllProducts() async {
     final db = await dbHelper.database;
     final result = await db.query('products');
     return result.map((map) => Product.fromMap(map)).toList();
   }
 
-  // SELECT BY CATEGORY - get products by category
+  // get products that belong to a specific category
   Future<List<Product>> getProductsByCategory(String category) async {
     final db = await dbHelper.database;
     final result = await db.query(
@@ -28,7 +28,7 @@ class ProductDao {
     return result.map((map) => Product.fromMap(map)).toList();
   }
 
-  // UPDATE - update a product
+  // update here product info price, name, image, etc
   Future<int> updateProduct(Product product) async {
     final db = await dbHelper.database;
     return await db.update(
@@ -39,7 +39,7 @@ class ProductDao {
     );
   }
 
-  // DELETE - delete a product
+  // remove a product from the database
   Future<int> deleteProduct(int id) async {
     final db = await dbHelper.database;
     return await db.delete(

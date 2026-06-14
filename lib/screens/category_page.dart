@@ -28,7 +28,7 @@ class _CategoryPageState extends State<CategoryPage> {
     });
   }
 
-  // ─── CATEGORY TITLE ───────────────────────────────
+  // returns the title shown in the app bar based on the category
   String get categoryTitle {
     switch (widget.category) {
       case AppConstants.clothes:
@@ -42,7 +42,7 @@ class _CategoryPageState extends State<CategoryPage> {
     }
   }
 
-  // ─── PRODUCT CARD ───────────────────────────────
+  // builds a single product card for the grid
   Widget _buildProductCard(Product product) {
     return GestureDetector(
       onTap: () {
@@ -73,7 +73,7 @@ class _CategoryPageState extends State<CategoryPage> {
                     ),
                   ),
 
-                  // Add to Cart Button
+                  // floating add-to-cart button on the image
                   Positioned(
                     bottom: 8,
                     right: 8,
@@ -95,6 +95,7 @@ class _CategoryPageState extends State<CategoryPage> {
                             image: product.image,
                           ),
                         );
+                        // confirm to the user that it was added
                         if (mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -123,7 +124,7 @@ class _CategoryPageState extends State<CategoryPage> {
               ),
             ),
 
-            // Product Info
+            // product name and price below the image
             Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
@@ -162,7 +163,8 @@ class _CategoryPageState extends State<CategoryPage> {
           ? const Center(child: CircularProgressIndicator())
           : productProvider.filteredProducts.isEmpty
           ? Center(
-        child: Column(
+        // nothing found in this category
+      child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(
@@ -180,6 +182,7 @@ class _CategoryPageState extends State<CategoryPage> {
           ],
         ),
       )
+      // grid of products 2 per row
           : GridView.builder(
         padding: const EdgeInsets.all(AppTheme.space16),
         itemCount: productProvider.filteredProducts.length,

@@ -14,12 +14,12 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoggedIn => _currentUser != null;
   String get errorMessage => _errorMessage;
 
-  // Login
+  // login with email and password
   Future<bool> login(String email, String password) async {
     _isLoading = true;
     _errorMessage = '';
     notifyListeners();
-
+    // make sure fields are not empty before checking db
     if (email.isEmpty || password.isEmpty) {
       _errorMessage = 'Please fill in all fields';
       _isLoading = false;
@@ -42,12 +42,13 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  // Register
+  // register a new account
   Future<bool> register(String name, String email, String password) async {
     _isLoading = true;
     _errorMessage = '';
     notifyListeners();
 
+    // basic empty field check
     if (name.isEmpty || email.isEmpty || password.isEmpty) {
       _errorMessage = 'Please fill in all fields';
       _isLoading = false;
@@ -55,6 +56,7 @@ class AuthProvider extends ChangeNotifier {
       return false;
     }
 
+    // enforce minimum password length
     if (password.length < 6) {
       _errorMessage = 'Password must be at least 6 characters';
       _isLoading = false;
@@ -69,6 +71,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } else {
+      // result holds the error message like Email already exists
       _errorMessage = result;
       _isLoading = false;
       notifyListeners();
@@ -76,7 +79,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  // Logout
+  // logout and clear current user
   void logout() {
     _currentUser = null;
     _errorMessage = '';

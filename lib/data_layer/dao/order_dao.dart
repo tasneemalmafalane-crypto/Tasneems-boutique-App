@@ -4,13 +4,13 @@ import '../models/order.dart';
 class OrderDao {
   final dbHelper = DbHelper.instance;
 
-  // INSERT - yeni sipariş ekle
+  // add a new order after checkout
   Future<int> insertOrder(Order order) async {
     final db = await dbHelper.database;
     return await db.insert('orders', order.toMap());
   }
 
-  // SELECT - kullanıcının siparişlerini getir
+  // get all orders for a user newest first
   Future<List<Order>> getOrdersByUser(int userId) async {
     final db = await dbHelper.database;
     final result = await db.query(
@@ -22,7 +22,8 @@ class OrderDao {
     return result.map((map) => Order.fromMap(map)).toList();
   }
 
-  // UPDATE - sipariş durumunu güncelle
+
+  // update order status pending, completed, cancelled, etc
   Future<int> updateOrderStatus(int id, String status) async {
     final db = await dbHelper.database;
     return await db.update(
@@ -33,7 +34,7 @@ class OrderDao {
     );
   }
 
-  // DELETE - siparişi sil
+  // delete an order
   Future<int> deleteOrder(int id) async {
     final db = await dbHelper.database;
     return await db.delete(
@@ -43,7 +44,8 @@ class OrderDao {
     );
   }
 
-  // COUNT - kullanıcının sipariş sayısı
+
+  // get how many orders a user has placed
   Future<int> getOrderCount(int userId) async {
     final db = await dbHelper.database;
     final result = await db.query(
